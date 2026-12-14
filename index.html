@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Подкомитет Связи с Общественностью</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         :root {
@@ -19,6 +19,7 @@
             --text-color: #3dacaa;
             --subtitle-color: #ec4b2f;
             --accent-color: #4a69bd;
+            --card-bg: #ffffff;
         }
 
         body {
@@ -27,319 +28,85 @@
             overflow-x: hidden;
             min-height: 100vh;
             width: 100%;
-            overflow-y: auto;
+            scroll-behavior: smooth;
         }
 
-        /* Заставка */
-        #splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--bg-color);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            transition: opacity 1.5s ease;
-            overflow-y: auto;
-            padding: 20px;
-        }
-
-        .splash-content {
-            text-align: center;
-            max-width: 800px;
-            width: 100%;
-            padding: 20px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .splash-logo {
-            font-size: 3.5rem;
-            color: var(--text-color);
-            margin-bottom: 30px;
-            text-shadow: 0 0 10px rgba(61, 172, 170, 0.3);
-            animation: pulse 2s infinite;
-        }
-
-        .splash-logo img {
-            max-width: 100%;
-            height: auto;
-            max-height: 200px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .splash-logo img:hover {
-            transform: scale(1.02);
-        }
-
-        .splash-title {
-            color: var(--text-color);
-            font-size: 2rem;
-            margin-bottom: 20px;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            line-height: 1.3;
-            word-wrap: break-word;
-        }
-
-        .survey-title {
-            color: var(--subtitle-color);
-            font-size: 1.5rem;
-            margin-bottom: 25px;
-            line-height: 1.3;
-            word-wrap: break-word;
-        }
-
-        .survey-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-            margin-bottom: 20px;
-            width: 100%;
-        }
-
-        .survey-item {
-            background: rgba(61, 172, 170, 0.1);
-            border-radius: 15px;
-            padding: 15px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(61, 172, 170, 0.3);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-            min-height: 90px;
-            width: 100%;
-        }
-
-        .survey-item:hover {
-            background: rgba(61, 172, 170, 0.2);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .survey-item.selected {
-            background: rgba(236, 75, 47, 0.2);
-            border-color: var(--subtitle-color);
-        }
-
-        .circle {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--text-color), #2a8c8a);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-right: 15px;
-            color: white;
-            font-size: 1.2rem;
-            font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
-
-        .survey-item:hover .circle {
-            transform: scale(1.1);
-            background: linear-gradient(135deg, #4fc2c0, var(--text-color));
-        }
-
-        .survey-item.selected .circle {
-            background: linear-gradient(135deg, var(--subtitle-color), #d43c28);
-        }
-
-        .survey-question {
-            color: var(--text-color);
-            font-size: 1.1rem;
-            text-align: left;
-            flex: 1;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-            hyphens: auto;
-        }
-
-        /* Полоса прокрутки для заставки */
-        #splash-screen::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        #splash-screen::-webkit-scrollbar-track {
-            background: rgba(61, 172, 170, 0.1);
-            border-radius: 3px;
-        }
-
-        #splash-screen::-webkit-scrollbar-thumb {
-            background: var(--text-color);
-            border-radius: 3px;
-        }
-
-        #splash-screen::-webkit-scrollbar-thumb:hover {
-            background: #2a8c8a;
-        }
-
-        /* Основной сайт */
         #main-site {
-            opacity: 0;
-            display: none;
-            animation: fadeIn 1s ease forwards;
+            opacity: 1;
+            display: block;
             width: 100%;
             overflow-x: hidden;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideDown {
-            from {
-                max-height: 0;
-                opacity: 0;
-                padding-top: 0;
-                padding-bottom: 0;
-                margin-top: 0;
-                margin-bottom: 0;
-            }
-            to {
-                max-height: 2000px;
-                opacity: 1;
-                padding-top: 15px;
-                padding-bottom: 15px;
-                margin-top: 15px;
-                margin-bottom: 0;
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                max-height: 2000px;
-                opacity: 1;
-                padding-top: 15px;
-                padding-bottom: 15px;
-                margin-top: 15px;
-                margin-bottom: 0;
-            }
-            to {
-                max-height: 0;
-                opacity: 0;
-                padding-top: 0;
-                padding-bottom: 0;
-                margin-top: 0;
-                margin-bottom: 0;
-                overflow: hidden;
-            }
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 15px;
+            padding: 0 20px;
             width: 100%;
-            box-sizing: border-box;
         }
 
         /* Шапка */
         header {
-            background: #f5fbdf;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(245, 251, 223, 0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 100;
-            padding: 10px 0;
-            border-bottom: 2px solid var(--text-color);
+            padding: 12px 0;
+            border-bottom: 2px solid rgba(61, 172, 170, 0.2);
         }
 
         .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            width: 100%;
-            position: relative;
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--text-color);
             display: flex;
             align-items: center;
-            z-index: 101;
+            gap: 10px;
         }
 
         .logo img {
-            max-width: 60px;
+            max-width: 50px;
             height: auto;
-            margin-right: 10px;
             cursor: pointer;
             transition: transform 0.3s ease;
         }
 
-        .logo img:hover {
-            transform: scale(1.02);
-        }
+        .logo img:hover { transform: scale(1.05); }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-            flex-wrap: wrap;
-            transition: all 0.3s ease;
-        }
-
-        nav li {
-            margin-left: 15px;
-        }
+        nav ul { display: flex; list-style: none; gap: 25px; }
 
         nav a {
             text-decoration: none;
             color: var(--text-color);
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.95rem;
             transition: color 0.3s;
             position: relative;
-            white-space: nowrap;
-            display: block;
-            padding: 5px 0;
         }
 
-        nav a:hover {
-            color: var(--subtitle-color);
-        }
+        nav a:hover { color: var(--subtitle-color); }
 
         nav a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: -4px;
             left: 0;
             width: 0;
             height: 2px;
             background: var(--subtitle-color);
-            transition: width 0.3s;
+            transition: width 0.3s ease;
         }
 
-        nav a:hover::after {
-            width: 100%;
-        }
+        nav a:hover::after { width: 100%; }
 
         .mobile-menu-btn {
             display: none;
@@ -348,109 +115,71 @@
             border: none;
             color: var(--text-color);
             cursor: pointer;
-            z-index: 101;
-            width: 40px;
-            height: 40px;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
         }
 
         /* Герой секция */
         .hero {
-            padding: 150px 0 80px;
-            background: linear-gradient(rgba(1, 16, 61, 0.6), rgba(30, 55, 153, 0.5)), url('1445.jpg');
-            background-size: cover; 
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(1, 16, 61, 0.7), rgba(30, 55, 153, 0.6)), url('1445.jpg');
+            background-size: cover;
             background-position: center;
             background-attachment: fixed;
             color: white;
             text-align: center;
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
             margin-bottom: 60px;
-            width: 100%;
-            box-sizing: border-box;
         }
 
         .hero h1 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             margin-bottom: 20px;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            line-height: 1.2;
-            word-wrap: break-word;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
         }
 
         .hero p {
             font-size: 1.2rem;
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto 25px;
-            line-height: 1.5;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease 0.3s forwards;
-            color: white;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            line-height: 1.6;
         }
 
         .hero-btn {
             display: inline-block;
             background: var(--subtitle-color);
             color: white;
-            padding: 12px 25px;
+            padding: 14px 32px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
             font-size: 1rem;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: 2px solid var(--subtitle-color);
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease 0.6s forwards;
-            /* margin-top: 10px; */
         }
 
         .hero-btn:hover {
             background: transparent;
-            border-color: white;
             color: white;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(236, 75, 47, 0.4);
         }
 
         /* Секции */
         section {
-            padding: 60px 0;
-            width: 100%;
-            box-sizing: border-box;
-            overflow: hidden;
+            padding: 80px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
         }
 
         .section-title {
             text-align: center;
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--text-color);
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             position: relative;
-            opacity: 0;
-            transform: translateY(50px);
-            animation: fadeInUp 0.8s ease forwards;
-            line-height: 1.2;
-            word-wrap: break-word;
-            padding: 0 10px;
-        }
-
-        .section-subtitle {
-            color: var(--subtitle-color);
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.3;
-            word-wrap: break-word;
-            padding: 0 10px;
+            font-weight: 700;
         }
 
         .section-title::after {
@@ -460,826 +189,655 @@
             left: 50%;
             transform: translateX(-50%);
             width: 80px;
-            height: 3px;
+            height: 4px;
             background: var(--subtitle-color);
             border-radius: 2px;
         }
 
-        .about-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            align-items: center;
-            width: 100%;
+        .section-subtitle {
+            color: var(--subtitle-color);
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.4;
         }
 
+        /* О нас */
         .about-text p {
-            font-size: 1.1rem;
-            line-height: 1.6;
+            font-size: 1.05rem;
+            line-height: 1.7;
             margin-bottom: 15px;
-            color: var(--text-color);
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
+            color: #4a6a6a;
             word-wrap: break-word;
         }
 
-        .about-text p:nth-child(1) { animation-delay: 0.1s; }
-        .about-text p:nth-child(2) { animation-delay: 0.3s; }
-        .about-text p:nth-child(3) { animation-delay: 0.5s; }
-
         .about-image {
-            border-radius: 15px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            transform: perspective(1000px) rotateY(-5deg);
-            transition: transform 0.5s ease;
-            opacity: 0;
-            transform: translateY(50px) perspective(1000px) rotateY(-5deg);
-            animation: fadeInUp 0.8s ease 0.7s forwards;
-            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease;
+            margin: 30px auto;
+            max-width: 800px;
+            background: #fff;
         }
 
-        .about-image:hover {
-            transform: perspective(1000px) rotateY(0deg);
-        }
+        .about-image:hover { transform: translateY(-5px); }
 
         .about-image img {
             width: 100%;
             height: auto;
             display: block;
-            max-height: 400px;
-            object-fit: cover;
             cursor: pointer;
-            transition: transform 0.3s ease;
         }
 
-        .about-image img:hover {
-            transform: scale(1.02);
-        }
-
-        /* Услуги */
+        /* Служения */
         .services {
-            background: rgba(61, 172, 170, 0.05);
-            width: 100%;
-            box-sizing: border-box;
+            background: rgba(61, 172, 170, 0.04);
+            border-radius: 30px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            max-width: 100%;
         }
+
+        .filter-controls {
+            margin: 30px 0;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--text-color);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: #2a8c8a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(61, 172, 170, 0.3);
+        }
+
+        .filter-btn.active-filter { background-color: var(--subtitle-color); }
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 25px;
-            width: 100%;
         }
 
         .service-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-align: center;
-            opacity: 0;
-            transform: translateY(30px);
-            border-top: 4px solid var(--subtitle-color);
-            width: 100%;
-            box-sizing: border-box;
+            border-top: 5px solid var(--text-color);
             display: flex;
             flex-direction: column;
+            position: relative;
             overflow: hidden;
         }
 
-        .service-card.animated {
-            animation: fadeInUp 0.8s ease forwards;
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(61, 172, 170, 0.15);
+            border-top-color: var(--subtitle-color);
         }
 
-        .service-card:nth-child(1) { animation-delay: 0.1s; }
-        .service-card:nth-child(2) { animation-delay: 0.3s; }
-        .service-card:nth-child(3) { animation-delay: 0.5s; }
-        .service-card:nth-child(4) { animation-delay: 0.7s; }
+        .service-card.hidden { display: none; }
 
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            border-top-color: var(--text-color);
+        .vacancy-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .vacancy-badge.vacant {
+            background: rgba(76, 175, 80, 0.15);
+            color: #2e7d32;
+        }
+
+        .vacancy-badge.occupied {
+            background: rgba(236, 75, 47, 0.15);
+            color: var(--subtitle-color);
+        }
+
+        .card-edit-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-edit-btn:hover {
+            background: #3a56a0;
+            transform: scale(1.05);
         }
 
         .service-icon {
             font-size: 2.5rem;
             color: var(--subtitle-color);
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
         }
 
         .service-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--text-color);
-            line-height: 1.3;
-            word-wrap: break-word;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 700;
             min-height: 60px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .service-card p {
-            color: var(--text-color);
-            line-height: 1.5;
-            font-size: 1rem;
-            word-wrap: break-word;
-            display: none; /* Скрываем по умолчанию */
-        }
-
-        .service-card p.visible {
-            display: block;
-            animation: slideDown 0.5s ease forwards;
-        }
-
-        .service-card p.hidden {
-            animation: slideUp 0.5s ease forwards;
+        .service-details {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            text-align: left;
+            max-height: 0;
             overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease;
+            opacity: 0;
+            margin-top: 0;
         }
 
-        .service-card .card-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
+        .service-details.visible {
+            max-height: 1000px;
+            opacity: 1;
+            margin-top: 15px;
         }
 
         .details-btn {
             background: var(--text-color);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 0.95rem;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-top: 15px;
+            margin-top: auto;
             align-self: center;
-            min-width: 140px;
         }
 
         .details-btn:hover {
             background: var(--subtitle-color);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
         }
 
-        .details-btn.active {
-            background: var(--subtitle-color);
-        }
-
-        /* Члены подкомитета */
-        .members-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            width: 100%;
-        }
+        .details-btn.active { background: var(--subtitle-color); }
 
         /* Контакты */
         .contacts {
             background: var(--text-color);
             color: white;
-            padding-top: 100px;
-            width: 100%;
-            box-sizing: border-box;
+            max-width: 100%;
+            border-radius: 30px 30px 0 0;
+            margin-top: 60px;
+            padding-bottom: 40px;
         }
 
-        .contacts .section-title {
-            color: white;
-        }
-
-        .contacts .section-title::after {
-            background: var(--subtitle-color);
-        }
+        .contacts .section-title { color: white; }
+        .contacts .section-title::after { background: var(--subtitle-color); }
+        .contacts .section-subtitle { color: rgba(255,255,255,0.85); }
 
         .contact-content {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            width: 100%;
-        }
-
-        .contact-info {
-            font-size: 1rem;
-            line-height: 1.6;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease 0.3s forwards;
-            word-wrap: break-word;
+            gap: 40px;
+            margin-top: 40px;
         }
 
         .contact-info div {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             display: flex;
             align-items: flex-start;
+            gap: 15px;
+            font-size: 1.05rem;
+            line-height: 1.5;
         }
 
         .contact-info i {
-            font-size: 1.2rem;
-            margin-right: 10px;
-            color: var(--subtitle-color);
-            width: 25px;
-            flex-shrink: 0;
-            margin-top: 3px;
-        }
-
-        .contact-form {
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease 0.5s forwards;
-            width: 100%;
-        }
-
-        .contact-form h3 {
-            color: white;
-            margin-bottom: 15px;
             font-size: 1.3rem;
-            line-height: 1.3;
+            color: var(--subtitle-color);
+            margin-top: 3px;
         }
 
         .contact-form iframe {
             width: 100%;
-            height: 300px;
+            height: 350px;
             border: none;
-            border-radius: 10px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
 
         /* Футер */
         footer {
             background: #2a8c8a;
             color: white;
-            padding: 30px 0;
+            padding: 40px 0 20px;
             text-align: center;
-            width: 100%;
-            box-sizing: border-box;
         }
 
         .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 25px 0;
+            align-items: center;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--subtitle-color);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* ==============================================
+           АДМИН ПАНЕЛЬ И МОДАЛКИ
+           ============================================== */
+        .central-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 100%;
+            margin: 40px auto;
+            max-width: 500px;
         }
 
-        .footer-content .logo {
-            color: white;
-        }
-
-        .footer-content .logo i {
-            color: white;
-        }
-
-
-        .social-links a {
+        .lock-button {
+            background: linear-gradient(135deg, var(--text-color), #2a8c8a);
+            border: none;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            cursor: pointer;
             display: flex;
-            justify-content: center;
             align-items: center;
-            color: #a70808;
-            background: rgba(255, 255, 255, 0.1);
-            
-            margin:18px;
-           
-            font-size: 1rem;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(61, 172, 170, 0.3);
             transition: all 0.3s ease;
         }
 
-     
-
-        .copyright {
-            margin-top: 15px;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.9rem;
-            line-height: 1.4;
-            word-wrap: break-word;
-            padding: 0 10px;
+        .lock-button:hover {
+            transform: scale(1.1) rotate(-10deg);
+            box-shadow: 0 12px 25px rgba(61, 172, 170, 0.4);
         }
 
-        /* МОДАЛЬНОЕ ОКНО ДЛЯ ИЗОБРАЖЕНИЙ */
+        .lock-svg { width: 35px; height: 35px; fill: white; }
+
+        .info-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            width: 100%;
+            text-align: center;
+            display: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border: 2px solid var(--text-color);
+            margin-top: 20px;
+        }
+
+        .info-panel.visible { display: block; }
+        .info-title {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .admin-btn {
+            background: var(--text-color);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 6px;
+            color: white;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(61, 172, 170, 0.3);
+        }
+
+        .admin-btn.danger { background: var(--subtitle-color); }
+        .admin-btn.success { background: #4CAF50; }
+        .admin-btn.secondary { background: #95a5a6; }
+
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.95);
-            z-index: 10000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 5000;
             justify-content: center;
             align-items: center;
             opacity: 0;
             transition: opacity 0.3s ease;
         }
 
-        .modal-overlay.active {
+        .modal-overlay.active { display: flex; opacity: 1; }
+
+        .modal-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            width: 90%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--text-color);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-card { transform: scale(1); }
+
+        .modal-card h3 {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .modal-card label {
+            color: #555;
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .modal-card input,
+        .modal-card textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            color: #333;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .modal-card input:focus,
+        .modal-card textarea:focus {
+            border-color: var(--text-color);
+            outline: none;
+            background: white;
+        }
+
+        .modal-card textarea { min-height: 150px; resize: vertical; }
+
+        .modal-actions {
             display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .modal-actions .admin-btn { padding: 10px 20px; margin: 0; }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--subtitle-color);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            z-index: 9999;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
             opacity: 1;
         }
 
-        .modal-content {
-            max-width: 90%;
-            max-height: 90%;
-            position: relative;
-            display: flex;
+        .toast.success { background: #4CAF50; }
+        .toast.error { background: var(--subtitle-color); }
+
+        /* Модальное окно для изображений */
+        .image-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 10000;
             justify-content: center;
             align-items: center;
         }
 
-        .modal-content img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        .image-modal-overlay.active { display: flex; }
+
+        .image-modal-content {
+            max-width: 90%;
+            max-height: 85%;
+            position: relative;
         }
 
-        .modal-close {
+        .image-modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .image-modal-close {
             position: absolute;
-            top: -50px;
-            right: 0;
+            top: 20px;
+            right: 20px;
             background: var(--subtitle-color);
             color: white;
             border: none;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: all 0.3s ease;
-            z-index: 10001;
         }
 
-        .modal-close:hover {
-            background: #d43c28;
-            transform: scale(1.1);
-        }
-
-        .modal-nav {
+        .image-modal-nav {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255,255,255,0.2);
             color: white;
             border: none;
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: all 0.3s ease;
-            z-index: 10001;
         }
 
-        .modal-nav:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
+        .image-modal-prev { left: 15px; }
+        .image-modal-next { right: 15px; }
 
-        .modal-prev {
-            left: 20px;
-        }
-
-        .modal-next {
-            right: 20px;
-        }
-
-        .modal-counter {
+        .image-modal-counter {
             position: absolute;
             bottom: -40px;
             left: 50%;
             transform: translateX(-50%);
             color: white;
-            font-size: 1.2rem;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 5px 15px;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 14px;
             border-radius: 20px;
+            font-size: 0.95rem;
         }
 
-        /* Адаптивность */
-        @media (max-width: 992px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            
-            .section-title {
-                font-size: 1.8rem;
-            }
-            
-            .splash-content {
-                max-height: 85vh;
-            }
-            
-            .splash-title {
-                font-size: 1.8rem;
-            }
-            
-            .survey-title {
-                font-size: 1.4rem;
-            }
-            
-            .services-grid {
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            }
-            
-            .modal-nav {
-                width: 45px;
-                height: 45px;
-                font-size: 1.3rem;
-            }
-            
-            .modal-prev {
-                left: 15px;
-            }
-            
-            .modal-next {
-                right: 15px;
-            }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 768px) {
-            .mobile-menu-btn {
-                display: flex;
-            }
-            
+            .mobile-menu-btn { display: flex; }
+
             nav ul {
                 position: fixed;
-                top: 60px;
+                top: 70px;
                 left: -100%;
                 width: 100%;
-                height: calc(100vh - 60px);
+                height: calc(100vh - 70px);
                 background: var(--bg-color);
                 flex-direction: column;
                 align-items: center;
                 justify-content: flex-start;
                 padding-top: 40px;
                 transition: left 0.4s ease;
-                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
                 z-index: 99;
-                overflow-y: auto;
             }
-            
-            nav ul.active {
-                left: 0;
-            }
-            
-            nav li {
-                margin: 0;
-                width: 80%;
-                text-align: center;
-                margin-bottom: 20px;
-            }
-            
-            nav a {
-                display: block;
-                padding: 15px;
-                font-size: 1.2rem;
-                border-bottom: 1px solid rgba(61, 172, 170, 0.1);
-                width: 100%;
-            }
-            
-            nav a:hover {
-                background: rgba(61, 172, 170, 0.1);
-            }
-            
-            nav a::after {
-                display: none;
-            }
-            
-            .hero {
-                padding: 120px 0 60px;
-                background-attachment: scroll;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-                padding: 0 10px;
-            }
-            
-            .hero p {
-                font-size: 1.1rem;
-                padding: 0 10px;
-            }
-            
-            .splash-title {
-                font-size: 1.6rem;
-                padding: 0 10px;
-            }
-            
-            .survey-title {
-                font-size: 1.3rem;
-                padding: 0 10px;
-            }
-            
-            .survey-container {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-            
-            .splash-content {
-                padding: 10px;
-                max-height: 80vh;
-            }
-            
-            .logo img {
-                max-width: 50px;
-            }
-            
-            .logo {
-                font-size: 1.3rem;
-            }
-            
-            .service-card {
-                padding: 20px;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-            
-            .contact-content {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-            
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .modal-nav {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-            }
-            
-            .modal-prev {
-                left: 10px;
-            }
-            
-            .modal-next {
-                right: 10px;
-            }
-            
-            .modal-close {
-                top: -50px;
-                right: 0;
-                width: 35px;
-                height: 35px;
-                font-size: 1.2rem;
-            }
-            
-            .modal-counter {
-                font-size: 1rem;
-                bottom: -35px;
-            }
+
+            nav ul.active { left: 0; }
+            nav li { margin: 15px 0; }
+
+            .hero h1 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
         }
 
-        @media (max-width: 576px) {
-            .hero h1 {
-                font-size: 1.7rem;
+        @media (max-width: 480px) {
+            .modal-card {
+                padding: 20px 16px;
+                width: 94%;
             }
-            
-            .section-title {
-                font-size: 1.6rem;
+
+            .modal-actions {
+                flex-wrap: wrap;
+                gap: 10px;
             }
-            
-            .splash-logo {
-                font-size: 2rem;
-            }
-            
-            .splash-logo img {
-                max-height: 150px;
-            }
-            
-            .circle {
-                width: 45px;
-                height: 45px;
-                font-size: 1.1rem;
-                margin-right: 12px;
-            }
-            
-            .survey-question {
-                font-size: 1rem;
-            }
-            
-            .survey-item {
-                min-height: 80px;
-                padding: 12px;
-            }
-            
-            .hero-btn {
-                padding: 10px 20px;
-                font-size: 0.95rem;
-            }
-            
-            .service-card {
-                padding: 15px;
-            }
-            
-            .service-icon {
-                font-size: 2rem;
-            }
-            
-            .service-card h3 {
-                font-size: 1.2rem;
-                min-height: 50px;
-            }
-            
-            section {
-                padding: 40px 0;
-            }
-            
-            .details-btn {
-                padding: 8px 16px;
+
+            .modal-actions .admin-btn {
+                flex: 1 1 auto;
+                padding: 12px 14px;
                 font-size: 0.9rem;
-                min-width: 120px;
+                margin: 0 !important;
             }
-            
-            .modal-content {
-                max-width: 95%;
-                max-height: 80%;
-            }
-            
-            .modal-nav {
-                width: 35px;
-                height: 35px;
-                font-size: 1rem;
-            }
-            
-            .modal-prev {
-                left: 5px;
-            }
-            
-            .modal-next {
-                right: 5px;
+
+            #deleteServiceBtn {
+                flex: 1 1 100%;
+                order: 3;
             }
         }
-
-        @media (max-height: 700px) {
-            .splash-content {
-                max-height: 80vh;
-                overflow-y: auto;
-                padding: 10px;
-            }
-            
-            .splash-title {
-                margin-bottom: 15px;
-                font-size: 1.5rem;
-            }
-            
-            .survey-title {
-                margin-bottom: 15px;
-                font-size: 1.2rem;
-            }
-            
-            .survey-container {
-                margin-top: 10px;
-                margin-bottom: 15px;
-            }
-            
-            .survey-item {
-                min-height: 75px;
-                padding: 12px;
-            }
-            
-            .splash-logo img {
-                max-height: 120px;
-            }
-            
-            .modal-content {
-                max-height: 85%;
-            }
-        }
-
-        @media (max-width: 400px) {
-            
-            .hero h1 {
-                font-size: 1.5rem;
-            }
-            
-            .section-title {
-                font-size: 1.4rem;
-            }
-            
-            .section-subtitle {
-                font-size: 1.1rem;
-            }
-            
-            .about-text p {
-                font-size: 1rem;
-            }
-            
-            .survey-question {
-                font-size: 0.95rem;
-            }
-            
-            .circle {
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
-                margin-right: 10px;
-            }
-            
-            .service-card h3 {
-                font-size: 1.1rem;
-            }
-            
-            .modal-nav {
-                width: 30px;
-                height: 30px;
-                font-size: 0.9rem;
-            }
-            
-            .modal-close {
-                width: 30px;
-                height: 30px;
-                font-size: 1rem;
-                top: -40px;
-            }
-                .mobile-menu-btn {
-            margin-left: auto;
-        }
-        }
-        .social-links {
- 
-  flex-direction: column; /* вертикальное расположение всех элементов */
-  gap: 10px; /* расстояние между строками */
-}
-
-
-
     </style>
 </head>
 <body>
+
     <!-- Модальное окно для изображений -->
-    <div class="modal-overlay" id="image-modal">
-        <button class="modal-close" id="modal-close">
+    <div class="image-modal-overlay" id="imageModal">
+        <button class="image-modal-close" id="imageModalClose">
             <i class="fas fa-times"></i>
         </button>
-        <button class="modal-nav modal-prev" id="modal-prev">
+        <button class="image-modal-nav image-modal-prev" id="imageModalPrev">
             <i class="fas fa-chevron-left"></i>
         </button>
-        <div class="modal-content">
-            <img id="modal-image" src="" alt="Увеличенное изображение">
-            <div class="modal-counter" id="modal-counter"></div>
+        <div class="image-modal-content">
+            <img id="imageModalImg" src="" alt="Увеличенное изображение">
+            <div class="image-modal-counter" id="imageModalCounter"></div>
         </div>
-        <button class="modal-nav modal-next" id="modal-next">
+        <button class="image-modal-nav image-modal-next" id="imageModalNext">
             <i class="fas fa-chevron-right"></i>
         </button>
     </div>
 
-    <!-- Заставка с опросом -->
-    <div id="splash-screen">
-        <div class="splash-content">
-            <div class="splash-logo">
-                <img src="PSO.PNG" alt="Логотип ПСО" class="modal-image-trigger">
-            </div>
-            <h1 class="splash-title">Подкомитет связи с общественностью</h1>
-            <h2 class="survey-title">Пожалуйста, ответьте на вопрос: "Знаете ли вы, чем занимается Подкомитет Связи с Общественностью?"</h2>
-            <div class="survey-container">
-                <div class="survey-item" data-question="1">
-                    <div class="circle">1</div>
-                    <div class="survey-question">Слышал, но не вникал</div>
-                </div>
-                <div class="survey-item" data-question="2">
-                    <div class="circle">2</div>
-                    <div class="survey-question">Знаю все о подкомитете</div>
-                </div>
-                <div class="survey-item" data-question="3">
-                    <div class="circle">3</div>
-                    <div class="survey-question">Нет, не знал</div>
-                </div>
-                <div class="survey-item" data-question="4">
-                    <div class="circle">4</div>
-                    <div class="survey-question">Я новичок</div>
-                </div>
-            </div>
-            <p style="color: var(--text-color); font-size: 0.9rem; margin-top: 15px; opacity: 0.8; padding: 0 10px;">
-                Ваш ответ очень поможет нам. Пожалуйста, выберите один из вариантов.
-            </p>
-        </div>
-    </div>
-
     <!-- Основной сайт -->
     <div id="main-site">
-        <!-- Шапка -->
         <header>
-            <div class="container header-content">
+            <div class="header-content container">
                 <div class="logo">
-                    <img src="PSO.PNG" alt="Логотип ПСО" class="modal-image-trigger">
+                    <img src="PSO.PNG" alt="Логотип" class="modal-image-trigger">
                     <span>ПСО</span>
                 </div>
-                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Открыть меню">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
                 <nav>
                     <ul id="nav-menu">
                         <li><a href="#home">Главная</a></li>
@@ -1291,653 +849,150 @@
             </div>
         </header>
 
-        <!-- Герой секция -->
         <section class="hero" id="home">
             <div class="container">
                 <h1>Подкомитет Связи с Общественностью</h1>
                 <p>Объединяем усилия для эффективного взаимодействия с обществом</p>
-                <p>❤️Добавляйся в рабочий чат и внеси свою  историю с дружным коллективом ПСО <br>	 <br>	&#128071; </p>
+                <p>❤️ Добавляйся в рабочий чат и внеси свою историю с дружным коллективом ПСО <br><br>👇</p>
                 <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank" class="hero-btn">❤️ Чат ПСО ❤️</a>
             </div>
         </section>
 
-        <!-- О нас -->
+        <!-- О НАС: весь текст и картинки до раздела «Служения» -->
         <section id="about">
             <div class="container">
                 <h2 class="section-title">О нашем подкомитете</h2>
                 <h3 class="section-subtitle">Подкомитет Связи с Общественностью</h3>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>&#9889; Связи с общественностью в АН – это деятельность, направленная на установление взаимоотношений с обществом, информирование общественности о целях и задачах АН, формирование в обществе позитивного образа АН.</p>
-                        <p>&#9889; Основной целью работы Подкомитета СО является информирование общественности о существовании и деятельности сообщества «Анонимные наркоманы» (далее – АН), предоставление достоверной и объективной информации о нём.</p>
-                  
-                        <p>&#9889; Подкомитет СО и его служащие в своей деятельности руководствуются 12 традициями и 12 концепциями АН</p>
-                        <p>&#9889; Подкомитет был создан для эффективного взаимодействия с обществом.</p>
-                        <p>&#9889; За годы работы мы добились значительных результатов в области общественных связей.</p>
-                      
-                        <p>&#9889; Взаимодействуем с различными общественными организациями, государственными структурами, мед организациями и профессиональными структурами.</p><br>
-                         
-                         <h3 class="section-subtitle">Цели  СО:</h3>
-                        
-                        <p>&#9989;  Помочь тем зависимым, которые все еще страдают,
-найти АН <br>
-&#9989;   Развивать отношения с профессионалами
-основываясь на сотрудничестве<br>
-&#9989;   Повысить уровень осведомленности отдельно
-взятых членов АН о той роли, которую они играют в
-формировании общественного мнения об АН.<br>
- &#9989;  Сделать понятной ту роль, которую АН играет в
-обществе</p><br>
-                        
-                        
-<!--                         
-                        <div style="width: 70%; margin: 0 auto;" class="about-image">
+
+                <div class="about-text">
+                    <p>⚡ Связи с общественностью в АН – это деятельность, направленная на установление взаимоотношений с обществом, информирование общественности о целях и задачах АН, формирование в обществе позитивного образа АН.</p>
+                    <p>⚡ Основной целью работы Подкомитета СО является информирование общественности о существовании и деятельности сообщества «Анонимные наркоманы» (далее – АН), предоставление достоверной и объективной информации о нём.</p>
+                    <p>⚡ Подкомитет СО и его служащие в своей деятельности руководствуются 12 традициями и 12 концепциями АН.</p>
+                    <p>⚡ Подкомитет был создан для эффективного взаимодействия с обществом.</p>
+                    <p>⚡ За годы работы мы добились значительных результатов в области общественных связей.</p>
+                    <p>⚡ Взаимодействуем с различными общественными организациями, государственными структурами, мед организациями и профессиональными структурами.</p>
+
+                    <br>
+                    <h3 class="section-subtitle">Цели СО:</h3>
+                    <p>
+                        ✅ Помочь тем зависимым, которые все еще страдают, найти АН<br>
+                        ✅ Развивать отношения с профессионалами, основываясь на сотрудничестве<br>
+                        ✅ Повысить уровень осведомленности отдельных членов АН о той роли, которую они играют в формировании общественного мнения об АН<br>
+                        ✅ Сделать понятной ту роль, которую АН играет в обществе
+                    </p>
+
+                    <br>
+                    <h3 class="section-subtitle">Основные и самые важные задачи Подкомитета по Связям с Общественностью:</h3>
+                    <p>
+                        1. Мы уточняем, какие услуги сообщество может оказывать обществу, а какие – нет<br><br>
+                        2. Мы делаем понятной роль, которую члены АН играют в обществе<br><br>
+                        3. Мы развиваем и доносим позитивный образ программы АН до общества в целом<br><br>
+                        4. Мы рассказываем членам сообщества о важности их роли в общественном образе АН<br><br>
+                        5. Мы развиваем ценные взаимоотношения с широкой общественностью<br><br>
+                        6. Мы стремимся к тому, чтобы общественность воспринимала АН как добропорядочную и надежную организацию
+                    </p>
+
+                    <div class="about-image" style="max-width: 70%;">
                         <img src="PSO.PNG" alt="Подкомитет связи с общественностью" class="modal-image-trigger">
-                    </div> <br><br> -->
-                        
-                    <h3 style="text-align: center;" class="section-subtitle">Основные и самые важные задачи
-Подкомитета по Связям с Общественностью:</h3> 
-<p> 1. Мы уточняем, какие услуги
-сообщество может оказывать
-обществу, а какие – нет <br><br>
-2. Мы делаем понятной роль,
-которую члены АН играют
-в обществе<br><br>
-3. Мы развиваем и доносим
-позитивный образ программы
-АН до общества в целом.
-<br><br>
-
-4. Мы рассказываем членам
-сообщества о важности их роли
-в общественном образе АН<br><br>
-5. Мы развиваем ценные
-взаимоотношения с широкой
-общественностью<br><br>
-6. Мы стремимся к тому, чтобы
-общественность воспринимала
-АН как добропорядочную
-и надежную организацию</p><br>  
-<br>     <div style="width: 70%; margin: 0 auto;" class="about-image">
-                        <img src="PSO.PNG" alt="Подкомитет связи с общественностью" class="modal-image-trigger">
-                    </div> <br><br>
-
-<h3 style="text-align: center;" class="section-subtitle">Основные направления деятельности Подкомитета по Связям с Общественностью:</h3><br> 
- <p>&#128293;  Государственные учреждения:
-ФСИН, МВД и т.д.<br> <br> 
-&#128293; Учреждения здравоохранения:
-государственные и частные<br> <br> 
-&#128293; Религиозные учреждения<br> <br> 
-
-
-&#128293; Интернет пространство<br> <br> 
-&#128293; СМИ: печатные издания, радио<br> <br> 
-&#128293; Размещение информационных
-материалов об АН: транспорт,
-рекламные конструкции,
-информационные доски и т.д.<br> 
-
-
-
-</p>
-        <div style="width: 100%; margin: 0 auto;" class="about-image">
-                        <img src="Снимок8.PNG" alt="Подкомитет связи с общественностью" class="modal-image-trigger">
-                    </div> 
-<br> <br> 
-
-                    <h3 style="text-align: center;" class="section-subtitle"    >Ресурсы на обслуживании
-Подкомитета по Связям с Общественностью</h3><br> 
-<div style="width: 100%; margin: 0 auto;" class="about-image">
-                        <img src="Снимок10.PNG" alt="Подкомитет связи с общественностью" class="modal-image-trigger">
-                    </div> <br> <br> 
-
-                    <h3 style="text-align: center;" class="section-subtitle" >Размещение информации о сообществе</h3>
-<br> 
-                    <div style="width: 100%; margin: 0 auto;" class="about-image">
-                        <img src="Снимок11.PNG" alt="Подкомитет связи с общественностью" class="modal-image-trigger">
-                    </div> <br>
-
-<h3 style="text-align: center;" class="section-subtitle"  >Взаимодействие с профессионалами</h3><br>
-
-<p> ❤️ Презентация сообщества в Пермской
-краевой психиатрической больнице<br> 
-❤️ Совместные поездки с подкомитетом
-БУ в Кунгурский Туберкулезный
-диспансер и Пермскую
-психиатрическую больницу
-с презентациями<br> 
- ❤️ Презентация сообщества
-для главного врача
-Пермской станции
-Скорой помощи
-<br> 
-
- ❤️ Взаимодействие с психологами
-при ФСИН для решения вопроса
-о несении вести в исправительных
-учреждениях и размещения
-информации о сообществе
-в учреждениях УИИ<br> 
-❤️ Встреча с руководителем УИИ<br> <br> 
-Договоренность
-с ВИЧ-отделением Пермской
-инфекционной больницы:<br> <br>
-❤️ Несение вести на территории
-учреждения<br>
-❤️ Размещение
-информационных
-носителей <br><br>
-Взаимодействие
-с Пермской наркологией:<br> 
-❤️ Несение вести на территории
-учреждения<br> 
-❤️ Размещение
-информационных
-носителей<br> 
-</p>
-   <div style="width: 100%; margin: 0 auto;" class="about-image">
-                        <img src="Снимок1.PNG" alt="Подкомитет связи с общественностью" class="modal-image-trigger">
-                    </div> 
                     </div>
-                </div><br><br>
 
-                               <h3 style="text-align: center;" class="section-subtitle">Что мне может дать служение в
-СО?:</h3> 
-<p> &#128073;  Свободное общение <br><br>
-&#128073;   Взаимодействие (умение работать в
-команде)<br><br>
-&#128073;  Новые знакомства
-<br><br>
+                    <br>
+                    <h3 class="section-subtitle">Основные направления деятельности Подкомитета по Связям с Общественностью:</h3>
+                    <p>
+                        🔥 Государственные учреждения: ФСИН, МВД и т.д.<br><br>
+                        🔥 Учреждения здравоохранения: государственные и частные<br><br>
+                        🔥 Религиозные учреждения<br><br>
+                        🔥 Интернет пространство<br><br>
+                        🔥 СМИ: печатные издания, радио<br><br>
+                        🔥 Размещение информационных материалов об АН: транспорт, рекламные конструкции, информационные доски и т.д.
+                    </p>
 
-&#128073;  Инициатива (развитие лидерских
-качеств)<br><br>
+                    <div class="about-image">
+                        <img src="Снимок8.PNG" alt="Направления деятельности" class="modal-image-trigger">
+                    </div>
 
-        <div style="width: 100%; margin: 0 auto;" class="about-image">
-                        <img src="Служение.jpg" alt="Подкомитет связи с общественностью" class="modal-image-trigger">
-                    </div> <br> <br> 
+                    <br>
+                    <h3 class="section-subtitle">Ресурсы на обслуживании Подкомитета по Связям с Общественностью</h3>
+                    <div class="about-image">
+                        <img src="Снимок10.PNG" alt="Ресурсы на обслуживании" class="modal-image-trigger">
+                    </div>
 
+                    <br>
+                    <h3 class="section-subtitle">Размещение информации о сообществе</h3>
+                    <div class="about-image">
+                        <img src="Снимок11.PNG" alt="Размещение информации о сообществе" class="modal-image-trigger">
+                    </div>
+
+                    <br>
+                    <h3 class="section-subtitle">Взаимодействие с профессионалами</h3>
+                    <p>
+                        ❤️ Презентация сообщества в Пермской краевой психиатрической больнице<br>
+                        ❤️ Совместные поездки с подкомитетом БУ в Кунгурский туберкулезный диспансер и Пермскую психиатрическую больницу с презентациями<br>
+                        ❤️ Презентация сообщества для главного врача Пермской станции Скорой помощи<br>
+                        ❤️ Взаимодействие с психологами при ФСИН для решения вопроса о несении вести в исправительных учреждениях и размещения информации о сообществе в учреждениях УИИ<br>
+                        ❤️ Встреча с руководителем УИИ<br><br>
+                        Договоренность с ВИЧ-отделением Пермской инфекционной больницы:<br>
+                        ❤️ Несение вести на территории учреждения<br>
+                        ❤️ Размещение информационных носителей<br><br>
+                        Взаимодействие с Пермской наркологией:<br>
+                        ❤️ Несение вести на территории учреждения<br>
+                        ❤️ Размещение информационных носителей
+                    </p>
+
+                    <div class="about-image">
+                        <img src="Снимок1.PNG" alt="Взаимодействие с профессионалами" class="modal-image-trigger">
+                    </div>
+
+                    <br>
+                    <h3 class="section-subtitle">Что мне может дать служение в СО?</h3>
+                    <p>
+                        👉 Свободное общение<br><br>
+                        👉 Взаимодействие (умение работать в команде)<br><br>
+                        👉 Новые знакомства<br><br>
+                        👉 Инициатива (развитие лидерских качеств)
+                    </p>
+
+                    <div class="about-image">
+                        <img src="Служение.jpg" alt="Что даёт служение в СО" class="modal-image-trigger">
+                    </div>
+                </div>
             </div>
-
-            
         </section>
 
-        
+        <!-- СЛУЖЕНИЯ (динамические) -->
+        <section class="services" id="services">
+            <div class="container">
+                <h2 class="section-title">Служения</h2>
+                <h3 class="section-subtitle" id="servicesSubtitle">Все служения</h3>
 
-
-
-
-
-
-
-
-
-
-
-
-<!-- Услуги -->
-<section class="services" id="services">
-    <div class="container">
-        <h2 class="section-title">Служения</h2>
-        <h3 class="section-subtitle">Все служения</h3>
-        
-        <!-- Кнопка фильтрации -->
-        <div class="filter-controls">
-            <button id="filterVacantBtn" class="filter-btn">Показать свободные служения</button>
-            <button id="showAllBtn" class="filter-btn" style="display: none;">Показать все служения</button>
-        </div>
-        
-        <div class="services-grid">
-            
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-user-tie"></i>
+                <div class="filter-controls">
+                    <button id="filterVacantBtn" class="filter-btn">Показать свободные служения</button>
+                    <button id="showAllBtn" class="filter-btn" style="display: none;">Показать все служения</button>
                 </div>
-                <div class="card-content">
-                    <h3>Председатель ПСО</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Координация работы Подкомитета СО и обеспечение его стабильного и эффективного функционирования;<br>
-                    Проведение рабочих собраний Подкомитета СО;<br>
-                    Составление повестки рабочих собраний Подкомитета СО;<br>
-                    Контроль за соблюдением 12 традиций и 12 концепций АН, а также принципов работы Подкомитета СО;<br>
-                    Привлечение новых служащих;<br>
-                    Контроль за выполнением принятых решений;<br>
-                    Предоставление отчёта о деятельности Подкомитета на собрании МКО «АН Пермь»;<br>
-                    Участие в рабочем собрании Регионального ПСО УрЗС и предоставление отчёта о работе Подкомитета;<br>
-                    Поддержание контакта с комитетами СО в регионе;<br>
-                    Внесение предложений по улучшению работы Подкомитета СО;<br>
-                    Предоставление отчета о своём служении к рабочему собранию Подкомитета СО.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 2-х лет чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 2 года.</p>
-                </div>
+
+                <div class="services-grid" id="servicesGrid"></div>
             </div>
 
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                 <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Вице-председатель Подкомитета СО</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Участие в работе Подкомитета, взаимодействие с председателем, обеспечение стабильного и эффективного функционирования Подкомитета;<br>
-                    Исполнение обязанностей Председателя Подкомитета СО при его отсутствии, несение ответственности за работу Подкомитета. Наряду с этим, при наличии председателя, может брать на себя некоторые его функции (например, вести собрание или отчитываться о работе Подкомитета на собрании МКО);<br>
-                    Исполнение обязанностей любого должностного лица Подкомитета СО (после согласования с Подкомитетом);<br>
-                    Предоставление отчета о своём служении к рабочему собранию Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 1 года чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 2 года.</p>
-                </div>
-            </div>
+            <div class="central-wrapper">
+                <button class="lock-button" id="lockBtn" title="Панель управления">
+                    <svg class="lock-svg" viewBox="0 0 24 24">
+                        <path d="M17 9V7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7V9H6C4.89543 9 4 9.89543 4 11V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V11C20 9.89543 19.1046 9 18 9H17ZM9 7C9 5.34315 10.3431 4 12 4C13.6569 4 15 5.34315 15 7V9H9V7Z" />
+                        <path d="M12 14C10.8954 14 10 14.8954 10 16C10 17.1046 10.8954 18 12 18C13.1046 18 14 17.1046 14 16C14 14.8954 13.1046 14 12 14Z" fill="#f5fbdf" />
+                    </svg>
+                </button>
 
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                   <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Секретарь Подкомитета СО</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Ведение протокола рабочего собрания Подкомитета, размещение протокола в Google-папках ПСО, МКО «АН Пермь» и WhatsApp-группе Подкомитета в течение 5 рабочих дней;<br>
-                    Составление, систематизация, хранение и обновление базы данных (телефоны, электронные и почтовые адреса, контактные лица) организаций и учреждений, с помощью которых Подкомитет может информировать общественность о существовании АН;
-                    Администрирование Google-папки Подкомитета СО;<br>
-                    Создание и обновление базы данных всех должностных лиц Подкомитета (имя, телефон), а также членов сообщества АН, желающих участвовать в работе СО (имя, телефон);<br>
-                    Предоставление отчета о своём служении к рабочему собранию Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 1 года чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Пиарщик и HR</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Создание флаеров и информационных сообщений о мероприятиях и проектах Подкомитета, распространение их в чатах групп и структуры, Whatsаpp-рассылке местности;<br>
-                    Взаимодействие с участниками МКО, Подкомитетов и групп в целях их информирования о мероприятиях и проектах Подкомитета;<br>
-                    Предоставление информации о Подкомитете во время объявлений на собраниях групп;<br>
-                    Поиск и привлечение в служение на Подкомитете участников сообщества;<br>
-                    Предоставление отчета о своём служении к рабочему собранию Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 3 месяцев чистого времени;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Иметь смартфон или ПК;<br>
-                    Срок служения - 6 месяцев.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Координатор по информации и взаимодействию с группами</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Взаимодействие с представителями групп в целях получения актуальной информации о проведении собраний;<br>
-                    Ведение и поддержание в актуальном состоянии списка ПГО и представителей групп местности «АН Пермь» (имена, номера телефонов);<br>
-                    Составление расписания собраний групп местности «АН Пермь», актуализирует его ежемесячно, а при поступлении информации об изменениях не позднее следующего дня;<br>
-                    Отправка расписания собраний в рассылку еженедельно, а при внесении изменений в расписание – в тот же день, в формате изображения;<br>
-                    Ведение и редактирование таблицы Расписание АН пермь.<br>
-                    Взаимодействие со служащими, ответственными за размещение информации о проведении собраний на информационных ресурсах местности и региона (интернет-сайт, whatsapp-рассылка, telegram-бот, онлайн-карты и др), в целях предоставления актуальной информации о проведении собраний на местности «АН Пермь»<br>
-                    Предоставление отчета о своём служении к рабочему собранию Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 3 месяцев чистого времени;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Иметь и знать ПК (Интернет, почта, Google-сервисы, текстовые приложения);<br>
-                    Срок служения – 6 месяцев.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="true">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Координатор по презентациям на группах</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Установление, поддержание и развитие контактов с группами местности «АН Пермь»;<br>
-                    Организация и координация презентаций (связь с представителем группы, время проведения, тематика, распределение сфер ответственности между участниками презентации, наличие раздаточного материала и/или литературы, соблюдение традиций и правил проведения презентации);<br>
-                    Проведение презентации Подкомитета для групп, либо поручение проведения мероприятий ведущему подкомитета из списка волонтеров Подкомитета (утвержденного Подкомитетом), при этом сам участвует как организатор и координатор презентации;<br>
-                    При необходимости проведение подготовительных мероприятий с участниками презентации для разъяснения целей и методов работы Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 6 месяцев чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="true">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Координатор проекта «Реклама»</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Изготовление или организация изготовления макетов и проектов флаеров для размещения на рекламных носителях;<br>
-                    Установление, поддержание и развитие контактов с рекламодателями; <br>
-                    Составление, систематизация, хранение и обновление базы данных  рекламодателей (ФИО, должность, телефон, e-mail контактного лица), размещение базы данных в Google-папке Подкомитета.<br>
-                    Предоставление отчета о своём служении к рабочему собранию Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 1 года чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Администратор онлайн-карт</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Создание, наполнение и регулярное обновление базы данных о собраниях и группах местности АН Пермь на онлайн-картах Yandex, Google, 2Гис (адреса, расписание, телефон ИЛ, веб-сайт, фотографии при необходимости после согласования с группой);<br>
-                    Взаимодействие с группами по вопросам размещения информации о группе на онлайн-картах;<br>
-                    Взаимодействие с технической поддержкой онлайн-карт от имени сообщества;<br>
-                    В случае получения писем от представителей онлайн-карт подготовка и отправка (по согласованию с Председателем Подкомитета);<br>
-                    По заданию Подкомитета связывается с адресатами, которым были направлены письма и не получен ответ, и выясняет ситуацию;<br>
-                    Предоставление отчета о своём служении к рабочему собранию Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 1 года чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Администратор Whatsapp и Telegram рассылки</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Осуществление 	Whatsapp-рассылки информации о собраниях 	групп, мероприятиях местности АН Пермь;<br>
-                    Добавление 	в рассылку новых участников по запросам, 	поступившим на номер рассылки;<br>
-                    Взаимодействие 	с участниками МКО, Подкомитетов и групп 	в целях получения актуальной информации 	о планируемых мероприятиях;<br>
-                    Информирование 	членов сообщества АН Пермь о проекте 	и его целях;<br>
-                    Соблюдение 	правил Whatsаpp-рассылки (приложение № 	15.1);<br>
-                    Предоставление 	отчета о своём служении к рабочему 	собранию Подкомитета.
-                    Требования к кандидату:<br>
-                    Иметь от 6 мес чистого времени;<br>
-                    Работа по программе АН;<br>
-                    Знать 	12 традиций и 12 концепций АН;<br>
-                    Иметь устройство, поддерживающее Whatsаpp и Telegram;<br>
-                    Срок 	служения - 1 год.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="true">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Волонтер мессенджеров</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:
-                    Ответы 	на вопросы, поступившие на номер телефона 	в мессенджерах, а также в ВК, касающиеся 	сообщества АН;<br>
-                    Участие 	в тренингах и семинарах по служению на 	информационной линии АН;<br>
-                    Предоставление 	отчета о своём служении к рабочему 	собранию Подкомитета.<br>
-                    Ведение таблицы с отчетом по мессенджерам.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 1 года чистого времени;<br>
-                    Работа по программе АН;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 	12 традиций и 12 концепций АН;<br>
-                    Иметь устройство, поддерживающее необходимые 	приложения для служения;<br>
-                    Срок 	служения - бессрочно.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="true">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Координатор по тренингам</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Установление, поддержание и развитие контактов с группами местности «АН Пермь»;<br>
-                    Организация и координация тренингов (связь с представителем группы, время проведения, тематика, распределение сфер ответственности между участниками тренинга, наличие раздаточного материала и/или литературы, соблюдение традиций и правил проведения презентации);<br>
-                    Проведение тренингов Подкомитета, либо поручение проведения мероприятий ведущего презентаций из списка волонтеров Подкомитета (утвержденного Подкомитетом), при этом сам участвует как организатор и координатор презентации и тренинга;<br>
-                    При необходимости проведение подготовительных мероприятий с участниками тренинга для разъяснения целей и методов работы Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 6 месяцев чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Администратор сайта местности</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    - Своевременно обновлять/добавлять расписание групп, касающуюся их информацию<br>
-                    - Следить за работоспособностью сайта<br>
-                    - Способствовать устранению багов и недоработок на сайте<br>
-                    - Своевременно предоставлять статистику по сайту в форме отчета<br>
-                    - Надежно хранить, использовать по назначению все доверенные ссылки и пароли (ссылка на админку сайта, вероятно Телеграм, Яндекс аккаунт)<br>
-                    -производить оплату за доменное имя сайта в установленные даты<br>
-                    Требования к кандидату:<br>
-                    Иметь от 1,5 лет чистого времени;<br>
-                    Иметь опыт служения в Подкомитете СО;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН, иметь спонсора в АН;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-
-                <!-- <div class="service-card" data-vacant="true">
-                    <div class="service-icon">
-                        <i class="fas fa-tasks"></i>
+                <div id="adminPanel" class="info-panel">
+                    <div class="info-title">🗝️ Панель управления служениями</div>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                        <button class="admin-btn success" id="addServiceBtn">➕ Добавить служение</button>
+                        <button class="admin-btn" id="saveToCloudBtn">☁️ Сохранить в облако</button>
+                        <button class="admin-btn secondary" id="logoutBtn">🔒 Выйти</button>
                     </div>
-                    <div class="card-content">
-                        <h3>Волонтер на трубке ИЛ.</h3>
-                        <button class="details-btn">Подробнее</button>
-                        <p class="service-details">Обязанности:<br>
-                        Отвечать 	на звонки с 10 до 22 часов;<br>
-                        Информировать 	звонящих о сообществе АН, предоставлять 	актуальную информацию о проводимых 	собраниях;<br>
-                        Посещать 	тренинги для волонтёров на трубке (зум 	или живые) не реже 1 раза в квартал;<br>
-                        Отправлять 	отчет о принятых звонках в ватсап-чат 	ИЛ Пермь по истечению календарного 	месяца; <br>
-                        Передавать 	трубку следующему волонтеру по очереди, 	в соответствии с графиком;<br>
-                        Волонтер 	на переадресации скидывает данные о 	звонках волонтёру с основной трубкой;<br>
-                        Сообщать 	о проблемах в служении, а также о 	невозможности временно исполнять 	служение, в чат ИЛ Пермь;<br>
-                        Перенаправлять 	запросы от профессионалов в подкомитет 	СО
-                        .Требования к кандидату:<br>
-                        Иметь от 1 года чистого времени;<br>
-                        Работа по шагам АН;<br>
-                        Знание 12 традиций и 12 концепций АН;<br>
-                        Отсутствие 	конфликта интересов (например, работа 	в РЦ);<br>
-                        Личный 	смартфон с выходом в интернет;<br>
-                        Желателен 	опыт служения в подкомитете СО;<br>
-                        Посещение 	тренинга ИЛ;</p>
-                    </div>
-                </div> -->
-
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Автор контента группы ВК.</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Составление контент-плана и согласование с подкомитетом;<br>
-                    Следить за актуальностью информации на странице АН Пермь ВК;<br>
-                    Освещать 	открытые мероприятия местности АН 	Пермь;<br>
-                    Поддерживать взаимодействие со служащими СО и ИЛ;<br>
-                    Отчитываться о своем служении в чате СО Пермь и на рабочем собрании.<br>
-                    Требования к кандидату:<br>
-                    Иметь 	от 1 года чистого времени;<br>
-                    Работать 	по 12 шагам АН;<br>
-                    Знать 	12 традиций и 12 концепций АН;<br>
-                    Иметь 	устройство, поддерживающее ВК;<br>
-                    Срок 	служения - 1 год.</p>
+                    <div id="syncStatus" style="margin-top: 15px; font-size: 0.85rem; color: #888;"></div>
                 </div>
             </div>
+        </section>
 
-            <div class="service-card" data-vacant="false">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Администратор Telegram-бота</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Наполнение 	бота следующими разделами:<br>
-                    «Что такое Анонимные наркоманы» - общая информация об АН;<br>
-                    «Расписание собраний»;<br>
-                    «Информация для независимых»;<br>
-                    «Наши контакты»,<br>
-                    «Мы в интернете».<br>
-                    Ответы 	на вопросы, поступившие в Telegram-бот;<br>
-                    Взаимодействие 	с участниками МКО, Подкомитетов и групп 	в целях получения актуальной информации 	о планируемых мероприятиях;<br>
-                    Информирование 	членов сообщества «АН Пермь» о проекте 	и его целях;<br>
-                    Соблюдение 	правил Telegram-бота (приложение № 15.2);<br>
-                    Предоставление 	отчета о своём служении к рабочему 	собранию Подкомитета.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 6 месяцев чистого времени;<br>
-                    Знать 	12 традиций и 12 концепций АН;<br>
-                    Иметь устройство, поддерживающее Telegram;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-            
-            <!-- Ведущий презентаций - добавил этот пункт, так как он был в списке свободных -->
-            <div class="service-card" data-vacant="true">
-                <div class="service-icon">
-                    <i class="fas fa-tasks"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Ведущий презентаций</h3>
-                    <button class="details-btn">Подробнее</button>
-                    <p class="service-details">Обязанности:<br>
-                    Проведение презентаций Подкомитета СО на группах местности;<br>
-                    Подготовка материалов для презентаций;<br>
-                    Взаимодействие с координатором по презентациям;<br>
-                    Предоставление отчета о проведенных презентациях.<br>
-                    Требования к кандидату:<br>
-                    Иметь от 6 месяцев чистого времени;<br>
-                    Иметь опыт участия в презентациях;<br>
-                    Знать 12 традиций и 12 концепций АН;<br>
-                    Работать по 12 шагам АН;<br>
-                    Срок служения - 1 год.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<style>
-.filter-controls {
-    margin: 20px 0;
-    text-align: center;
-}
-
-.filter-btn {
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    font-size: 16px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    margin: 0 10px;
-}
-
-.filter-btn:hover {
-    background-color: #45a049;
-}
-
-.filter-btn:active {
-    transform: scale(0.98);
-}
-
-.service-card {
-    transition: opacity 0.3s, transform 0.3s;
-}
-
-.service-card.hidden {
-    display: none;
-}
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const filterVacantBtn = document.getElementById('filterVacantBtn');
-    const showAllBtn = document.getElementById('showAllBtn');
-    const serviceCards = document.querySelectorAll('.service-card');
-    const sectionSubtitle = document.querySelector('.section-subtitle');
-    
-    // Сохраняем оригинальное состояние
-    const originalSubtitle = sectionSubtitle.textContent;
-    
-    filterVacantBtn.addEventListener('click', function() {
-        // Показываем только свободные служения
-        serviceCards.forEach(card => {
-            if (card.dataset.vacant === 'true') {
-                card.classList.remove('hidden');
-            } else {
-                card.classList.add('hidden');
-            }
-        });
-        
-        // Меняем заголовок
-        sectionSubtitle.textContent = 'Свободные служения';
-        
-        // Переключаем кнопки
-        filterVacantBtn.style.display = 'none';
-        showAllBtn.style.display = 'inline-block';
-    });
-    
-    showAllBtn.addEventListener('click', function() {
-        // Показываем все служения
-        serviceCards.forEach(card => {
-            card.classList.remove('hidden');
-        });
-        
-        // Возвращаем оригинальный заголовок
-        sectionSubtitle.textContent = originalSubtitle;
-        
-        // Переключаем кнопки
-        showAllBtn.style.display = 'none';
-        filterVacantBtn.style.display = 'inline-block';
-    });
-});
-</script>
-
-        <!-- Контакты -->
         <section class="contacts" id="contacts">
             <div class="container">
                 <h2 class="section-title">Собрания</h2>
@@ -1946,86 +1001,484 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="contact-info">
                         <div>
                             <i class="fas fa-map-marker-alt"></i>
-                            <span>г. Пермь, ул. Пушкина, д. 13, вход со стороны памятника (c ул. Сибирской )  и со стороны Пушкина</span>
+                            <span>г. Пермь, ул. Пушкина, д. 13, вход со стороны памятника (с ул. Сибирской) и со стороны Пушкина</span>
                         </div>
                         <div>
                             <i class="fas fa-clock"></i>
                             <span>Каждое первое воскресенье месяца в 14:00</span>
                         </div>
-                          <div>
+                        <div>
                             <i class="fas fa-calendar"></i>
-                            <span>Расписание по датам на 2026 год: 4.01, 1.02, 1.03, 5.04, 3.05, 7.06, 5.07, 2.08, 6.09, 4.10, 1.11, 6.12. </span>
+                            <span>Расписание на 2026 год: 4.01, 1.02, 1.03, 5.04, 3.05, 7.06, 5.07, 2.08, 6.09, 4.10, 1.11, 6.12</span>
                         </div>
-                          <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank" class="hero-btn">❤️ Чат ПСО ❤️</a>
+                        <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank" class="hero-btn" style="margin-top: 20px;">❤️ Чат ПСО ❤️</a>
                     </div>
                     <div class="contact-form">
-                        <h3>Место проведения собраний</h3>
-                        <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A132bdb24a88ad0912f793f7042c3089d6ab77837149adb2d32bc9907e5b05862&amp;width=500&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
+                        <h3 style="color: white; margin-bottom: 15px;">Место проведения собраний</h3>
+                        <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A132bdb24a88ad0912f793f7042c3089d6ab77837149adb2d32bc9907e5b05862&amp;width=100%25&amp;height=350&amp;lang=ru_RU&amp;scroll=true"></script>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Футер -->
         <footer>
-            <div class="container footer-content">
-                <div class="logo">
-                    <img src="PSO.PNG" alt="Логотип ПСО" style="max-width: 50px;" class="modal-image-trigger">
+            <div class="footer-content">
+                <div class="logo" style="justify-content: center; color: white; margin-bottom: 15px;">
+                    <img src="PSO.PNG" alt="Логотип" style="max-width: 40px; filter: brightness(0) invert(1);" class="modal-image-trigger">
                     <span>Подкомитет Связи с Общественностью</span>
-                 
                 </div>
-           <div class="social-links">
-            <h2>Полезные ссылки:</h2>
-  <div>
-   
-    <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank">чат ПСО в телеграмме</a>
-  </div>
-  <div>
-   
-    <a href="https://na-russia.org/online" target="_blank">Онлайн собрания России</a>
-  </div>
-   <div>
-  
-    <a href=" https://clck.ru/YtbBt"  target="_blank">YouTube канал</a>
-  </div>
-    <div>
-
-    <a href=" https://rutube.ru/channel/44965118/"  target="_blank">Rutube канал</a>
-  </div>
-    <div>
-   
-    <a href="https://clck.ru/Z5HgM"  target="_blank">Яндекс.Zen</a>
-  </div>
-
-     <div>
-  
-    <a href="https://radio-na.ru/"  target="_blank">Радио АН 24/7</a>
-  </div>
-
-        <div>
-        
-        <a href=" https://t.me/NA_PRM59_bot"  target="_blank">Телеграмм бот</a>
-    </div>
-
-     <div>
-    
-    <a href="https://vk.com/naprm"  target="_blank"> Вконтакте</a>
-  </div>
-  <div>
- 
-    <a href="https://na-prm.ru" >Сайт АН</a>
-  </div>
-</div>
-                <div class="copyright">
-                    &copy; 2026 Подкомитет Связи с Общественностью. Все права защищены.<br>
-                    Пермь, Россия
+                <div class="social-links">
+                    <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank">Чат ПСО в Telegram</a>
+                    <a href="https://na-russia.org/online" target="_blank">Онлайн собрания России</a>
+                    <a href="https://clck.ru/YtbBt" target="_blank">YouTube канал</a>
+                    <a href="https://rutube.ru/channel/44965118/" target="_blank">Rutube канал</a>
+                    <a href="https://clck.ru/Z5HgM" target="_blank">Яндекс.Zen</a>
+                    <a href="https://radio-na.ru/" target="_blank">Радио АН 24/7</a>
+                    <a href="https://t.me/NA_PRM59_bot" target="_blank">Телеграм бот</a>
+                    <a href="https://vk.com/naprm" target="_blank">Вконтакте</a>
+                    <a href="https://na-prm.ru">Сайт АН</a>
                 </div>
+                <div class="copyright">© 2026 Подкомитет Связи с Общественностью. Все права защищены. Пермь, Россия</div>
             </div>
         </footer>
     </div>
 
-    <script src="bot.js">
-       
+    <!-- МОДАЛКА ПАРОЛЯ -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-card" style="max-width: 380px; text-align: center;">
+            <h3>🔒 Введите пароль</h3>
+            <input type="password" id="passwordInput" placeholder="Пароль администратора" style="text-align: center; font-size: 1.2rem; letter-spacing: 2px; margin-top: 10px;">
+            <div id="passwordError" style="color: var(--subtitle-color); margin-top: 10px; font-size: 0.9rem; display: none;">Неверный пароль!</div>
+            <div class="modal-actions" style="justify-content: center; margin-top: 20px;">
+                <button class="admin-btn secondary" id="closePasswordModal">Отмена</button>
+                <button class="admin-btn success" id="submitPassword">Открыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА РЕДАКТИРОВАНИЯ СЛУЖЕНИЯ -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+            <h3 id="editModalTitle">Редактировать служение</h3>
+            <label for="editTitle">Название служения</label>
+            <input type="text" id="editTitle" placeholder="Например: Председатель ПСО">
+
+            <label for="editDetails">Обязанности и требования</label>
+            <textarea id="editDetails" placeholder="Опишите обязанности и требования..."></textarea>
+
+            <label class="checkbox-wrapper">
+                <input type="checkbox" id="editVacant">
+                <span>Служение вакантно (свободно)</span>
+            </label>
+
+            <div class="modal-actions">
+                <button class="admin-btn danger" id="deleteServiceBtn" style="margin-right: auto; display: none;">🗑️ Удалить</button>
+                <button class="admin-btn secondary" id="cancelEditBtn">Отмена</button>
+                <button class="admin-btn success" id="saveServiceBtn">💾 Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        const DEFAULT_SERVICES = [
+            { id: 1, title: "Председатель ПСО", details: "Обязанности:\nКоординация работы Подкомитета СО и обеспечение его стабильного и эффективного функционирования;\nПроведение рабочих собраний Подкомитета СО;\nСоставление повестки рабочих собраний Подкомитета СО;\nКонтроль за соблюдением 12 традиций и 12 концепций АН, а также принципов работы Подкомитета СО;\nПривлечение новых служащих;\nКонтроль за выполнением принятых решений;\nПредоставление отчёта о деятельности Подкомитета на собрании МКО «АН Пермь»;\nУчастие в рабочем собрании Регионального ПСО УрЗС и предоставление отчёта о работе Подкомитета;\nПоддержание контакта с комитетами СО в регионе;\nВнесение предложений по улучшению работы Подкомитета СО;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета СО.\n\nТребования к кандидату:\nИметь от 2-х лет чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 2 года.", vacant: false },
+            { id: 2, title: "Вице-председатель Подкомитета СО", details: "Обязанности:\nУчастие в работе Подкомитета, взаимодействие с председателем, обеспечение стабильного и эффективного функционирования Подкомитета;\nИсполнение обязанностей Председателя Подкомитета СО при его отсутствии;\nИсполнение обязанностей любого должностного лица Подкомитета СО (после согласования с Подкомитетом);\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 1 года чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 2 года.", vacant: false },
+            { id: 3, title: "Секретарь Подкомитета СО", details: "Обязанности:\nВедение протокола рабочего собрания Подкомитета, размещение протокола в Google-папках ПСО, МКО «АН Пермь» и WhatsApp-группе Подкомитета в течение 5 рабочих дней;\nСоставление, систематизация, хранение и обновление базы данных организаций и учреждений;\nАдминистрирование Google-папки Подкомитета СО;\nСоздание и обновление базы данных всех должностных лиц Подкомитета, а также членов сообщества АН, желающих участвовать в работе СО;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 1 года чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 1 год.", vacant: false },
+            { id: 4, title: "Пиарщик и HR", details: "Обязанности:\nСоздание флаеров и информационных сообщений о мероприятиях и проектах Подкомитета, распространение их в чатах групп и структуры, WhatsApp-рассылке местности;\nВзаимодействие с участниками МКО, Подкомитетов и групп в целях их информирования о мероприятиях и проектах Подкомитета;\nПредоставление информации о Подкомитете во время объявлений на собраниях групп;\nПоиск и привлечение в служение на Подкомитете участников сообщества;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 3 месяцев чистого времени;\nЗнать 12 традиций и 12 концепций АН;\nИметь смартфон или ПК;\nСрок служения - 6 месяцев.", vacant: false },
+            { id: 5, title: "Координатор по информации и взаимодействию с группами", details: "Обязанности:\nВзаимодействие с представителями групп в целях получения актуальной информации о проведении собраний;\nВедение и поддержание в актуальном состоянии списка ПГО и представителей групп местности «АН Пермь»;\nСоставление расписания собраний групп местности «АН Пермь», актуализация ежемесячно;\nОтправка расписания собраний в рассылку еженедельно;\nВедение и редактирование таблицы Расписание АН Пермь.\nВзаимодействие со служащими, ответственными за размещение информации о проведении собраний на информационных ресурсах местности и региона;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 3 месяцев чистого времени;\nЗнать 12 традиций и 12 концепций АН;\nИметь и знать ПК (Интернет, почта, Google-сервисы, текстовые приложения);\nСрок служения – 6 месяцев.", vacant: false },
+            { id: 6, title: "Координатор по презентациям на группах", details: "Обязанности:\nУстановление, поддержание и развитие контактов с группами местности «АН Пермь»;\nОрганизация и координация презентаций;\nПроведение презентации Подкомитета для групп, либо поручение проведения мероприятий ведущему подкомитета из списка волонтеров Подкомитета;\nПри необходимости проведение подготовительных мероприятий с участниками презентации.\n\nТребования к кандидату:\nИметь от 6 месяцев чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 1 год.", vacant: true },
+            { id: 7, title: "Координатор проекта «Реклама»", details: "Обязанности:\nИзготовление или организация изготовления макетов и проектов флаеров для размещения на рекламных носителях;\nУстановление, поддержание и развитие контактов с рекламодателями;\nСоставление, систематизация, хранение и обновление базы данных рекламодателей;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 1 года чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 1 год.", vacant: true },
+            { id: 8, title: "Администратор онлайн-карт", details: "Обязанности:\nСоздание, наполнение и регулярное обновление базы данных о собраниях и группах местности АН Пермь на онлайн-картах Yandex, Google, 2Гис;\nВзаимодействие с группами по вопросам размещения информации о группе на онлайн-картах;\nВзаимодействие с технической поддержкой онлайн-карт от имени сообщества;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 1 года чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 1 год.", vacant: false },
+            { id: 9, title: "Администратор Whatsapp и Telegram рассылки", details: "Обязанности:\nОсуществление WhatsApp-рассылки информации о собраниях групп, мероприятиях местности АН Пермь;\nДобавление в рассылку новых участников по запросам, поступившим на номер рассылки;\nВзаимодействие с участниками МКО, Подкомитетов и групп в целях получения актуальной информации о планируемых мероприятиях;\nИнформирование членов сообщества АН Пермь о проекте и его целях;\nСоблюдение правил WhatsApp-рассылки;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 6 мес чистого времени;\nРабота по программе АН;\nЗнать 12 традиций и 12 концепций АН;\nИметь устройство, поддерживающее WhatsApp и Telegram;\nСрок служения - 1 год.", vacant: false },
+            { id: 10, title: "Волонтер мессенджеров", details: "Обязанности:\nОтветы на вопросы, поступившие на номер телефона в мессенджерах, а также в ВК, касающиеся сообщества АН;\nУчастие в тренингах и семинарах по служению на информационной линии АН;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета;\nВедение таблицы с отчетом по мессенджерам.\n\nТребования к кандидату:\nИметь от 1 года чистого времени;\nРабота по программе АН;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nИметь устройство, поддерживающее необходимые приложения для служения;\nСрок служения - бессрочно.", vacant: true },
+            { id: 11, title: "Координатор по тренингам", details: "Обязанности:\nУстановление, поддержание и развитие контактов с группами местности «АН Пермь»;\nОрганизация и координация тренингов;\nПроведение тренингов Подкомитета, либо поручение проведения мероприятий ведущему презентаций из списка волонтеров Подкомитета;\nПри необходимости проведение подготовительных мероприятий с участниками тренинга.\n\nТребования к кандидату:\nИметь от 6 месяцев чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 1 год.", vacant: true },
+            { id: 12, title: "Администратор сайта местности", details: "Обязанности:\nСвоевременно обновлять/добавлять расписание групп, касающуюся их информацию;\nСледить за работоспособностью сайта;\nСпособствовать устранению багов и недоработок на сайте;\nСвоевременно предоставлять статистику по сайту в форме отчета;\nНадежно хранить, использовать по назначению все доверенные ссылки и пароли;\nПроизводить оплату за доменное имя сайта в установленные даты.\n\nТребования к кандидату:\nИметь от 1,5 лет чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 1 год.", vacant: false },
+            { id: 13, title: "Автор контента группы ВК", details: "Обязанности:\nСоставление контент-плана и согласование с подкомитетом;\nСледить за актуальностью информации на странице АН Пермь ВК;\nОсвещать открытые мероприятия местности АН Пермь;\nПоддерживать взаимодействие со служащими СО и ИЛ;\nОтчитываться о своем служении в чате СО Пермь и на рабочем собрании.\n\nТребования к кандидату:\nИметь от 1 года чистого времени;\nРаботать по 12 шагам АН;\nЗнать 12 традиций и 12 концепций АН;\nИметь устройство, поддерживающее ВК;\nСрок служения - 1 год.", vacant: false },
+            { id: 14, title: "Администратор Telegram-бота", details: "Обязанности:\nНаполнение бота разделами: «Что такое Анонимные наркоманы», «Расписание собраний», «Информация для независимых», «Наши контакты», «Мы в интернете»;\nОтветы на вопросы, поступившие в Telegram-бот;\nВзаимодействие с участниками МКО, Подкомитетов и групп;\nИнформирование членов сообщества «АН Пермь» о проекте и его целях;\nСоблюдение правил Telegram-бота;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета.\n\nТребования к кандидату:\nИметь от 6 месяцев чистого времени;\nЗнать 12 традиций и 12 концепций АН;\nИметь устройство, поддерживающее Telegram;\nСрок служения - 1 год.", vacant: false },
+            { id: 15, title: "Ведущий презентаций", details: "Обязанности:\nПроведение презентаций Подкомитета СО на группах местности;\nПодготовка материалов для презентаций;\nВзаимодействие с координатором по презентациям;\nПредоставление отчета о проведенных презентациях.\n\nТребования к кандидату:\nИметь от 6 месяцев чистого времени;\nИметь опыт участия в презентациях;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН;\nСрок служения - 1 год.", vacant: true }
+        ];
+
+        let servicesData = [];
+        let isUnlocked = false;
+        let currentEditId = null;
+
+        function sanitizeServices(data) {
+            if (!Array.isArray(data) || !data.length) {
+                return JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+            }
+            return data.filter(Boolean).map((s, idx) => ({
+                id: typeof s.id === 'number' ? s.id : idx + 1,
+                title: s.title || 'Без названия',
+                details: typeof s.details === 'string' ? s.details : '',
+                vacant: !!s.vacant
+            }));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLocalData();
+            renderServices();
+            setupEventListeners();
+            initImageModal();
+            setTimeout(loadFromCloud, 1000);
+        });
+
+        function loadLocalData() {
+            try {
+                const saved = localStorage.getItem('pso_services_data');
+                if (saved) {
+                    servicesData = sanitizeServices(JSON.parse(saved));
+                } else {
+                    servicesData = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+                    saveLocalData();
+                }
+            } catch (e) {
+                servicesData = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+                saveLocalData();
+            }
+        }
+
+        function saveLocalData() {
+            localStorage.setItem('pso_services_data', JSON.stringify(servicesData));
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            servicesData.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.dataset.vacant = service.vacant;
+                card.dataset.id = service.id;
+
+                const badgeClass = service.vacant ? 'vacant' : 'occupied';
+                const badgeText = service.vacant ? 'Вакантно' : 'Занято';
+
+                let editButtonHtml = '';
+                if (isUnlocked) {
+                    editButtonHtml = `<button class="card-edit-btn" data-id="${service.id}"><i class="fas fa-pen"></i> Ред.</button>`;
+                }
+
+                card.innerHTML = `
+                    <span class="vacancy-badge ${badgeClass}">${badgeText}</span>
+                    ${editButtonHtml}
+                    <div class="service-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>${service.title}</h3>
+                    <button class="details-btn">Подробнее</button>
+                    <div class="service-details">${(service.details || '').replace(/\n/g, '<br>')}</div>
+                `;
+                grid.appendChild(card);
+            });
+
+            grid.querySelectorAll('.details-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const details = this.nextElementSibling;
+                    const isVisible = details.classList.contains('visible');
+
+                    grid.querySelectorAll('.service-details.visible').forEach(d => {
+                        d.classList.remove('visible');
+                        d.previousElementSibling.classList.remove('active');
+                        d.previousElementSibling.textContent = 'Подробнее';
+                    });
+
+                    if (!isVisible) {
+                        details.classList.add('visible');
+                        this.classList.add('active');
+                        this.textContent = 'Скрыть';
+                    }
+                });
+            });
+
+            grid.querySelectorAll('.card-edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id, 10);
+                    openEditModal(id);
+                });
+            });
+
+            updateFilterButtons();
+        }
+
+        function updateFilterButtons() {
+            const vacantBtn = document.getElementById('filterVacantBtn');
+            const allBtn = document.getElementById('showAllBtn');
+            const subtitle = document.getElementById('servicesSubtitle');
+            const cards = document.querySelectorAll('.service-card');
+
+            vacantBtn.onclick = () => {
+                cards.forEach(card => {
+                    card.classList.toggle('hidden', card.dataset.vacant !== 'true');
+                });
+                subtitle.textContent = 'Свободные служения';
+                vacantBtn.style.display = 'none';
+                allBtn.style.display = 'inline-block';
+                allBtn.classList.add('active-filter');
+            };
+
+            allBtn.onclick = () => {
+                cards.forEach(card => card.classList.remove('hidden'));
+                subtitle.textContent = 'Все служения';
+                allBtn.style.display = 'none';
+                vacantBtn.style.display = 'inline-block';
+                vacantBtn.classList.remove('active-filter');
+            };
+        }
+
+        function setupEventListeners() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    document.getElementById('nav-menu').classList.toggle('active');
+                });
+            }
+
+            document.getElementById('lockBtn').addEventListener('click', () => {
+                if (isUnlocked) {
+                    document.getElementById('adminPanel').classList.toggle('visible');
+                } else {
+                    document.getElementById('passwordModal').classList.add('active');
+                    document.getElementById('passwordInput').focus();
+                }
+            });
+
+            document.getElementById('submitPassword').addEventListener('click', checkPassword);
+            document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkPassword();
+            });
+            document.getElementById('closePasswordModal').addEventListener('click', () => {
+                document.getElementById('passwordModal').classList.remove('active');
+                document.getElementById('passwordError').style.display = 'none';
+            });
+
+            document.getElementById('addServiceBtn').addEventListener('click', () => openEditModal(null));
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                isUnlocked = false;
+                document.getElementById('adminPanel').classList.remove('visible');
+                renderServices();
+                showToast('Вы вышли из режима редактирования', 'success');
+            });
+            document.getElementById('saveToCloudBtn').addEventListener('click', saveToCloud);
+
+            document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+            document.getElementById('saveServiceBtn').addEventListener('click', saveService);
+            document.getElementById('deleteServiceBtn').addEventListener('click', deleteService);
+
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                        const err = document.getElementById('passwordError');
+                        if (err) err.style.display = 'none';
+                    }
+                });
+            });
+
+            // Закрытие мобильного меню при клике на ссылку
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('nav-menu').classList.remove('active');
+                });
+            });
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (typeof ADMIN_PASSWORD !== 'undefined' && input === ADMIN_PASSWORD) {
+                isUnlocked = true;
+                document.getElementById('passwordModal').classList.remove('active');
+                document.getElementById('adminPanel').classList.add('visible');
+                document.getElementById('passwordInput').value = '';
+                renderServices();
+                showToast('Добро пожаловать, Администратор!', 'success');
+            } else {
+                document.getElementById('passwordError').style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        function openEditModal(id) {
+            currentEditId = id;
+            const modal = document.getElementById('editModal');
+            const titleInput = document.getElementById('editTitle');
+            const detailsInput = document.getElementById('editDetails');
+            const vacantInput = document.getElementById('editVacant');
+            const deleteBtn = document.getElementById('deleteServiceBtn');
+            const modalTitle = document.getElementById('editModalTitle');
+
+            if (id) {
+                const service = servicesData.find(s => s.id === id);
+                if (!service) return;
+                modalTitle.textContent = 'Редактировать служение';
+                titleInput.value = service.title;
+                detailsInput.value = service.details;
+                vacantInput.checked = service.vacant;
+                deleteBtn.style.display = 'block';
+            } else {
+                modalTitle.textContent = 'Добавить новое служение';
+                titleInput.value = '';
+                detailsInput.value = '';
+                vacantInput.checked = true;
+                deleteBtn.style.display = 'none';
+            }
+            modal.classList.add('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        function saveService() {
+            const title = document.getElementById('editTitle').value.trim();
+            const details = document.getElementById('editDetails').value.trim();
+            const vacant = document.getElementById('editVacant').checked;
+
+            if (!title || !details) {
+                showToast('Заполните название и описание!', 'error');
+                return;
+            }
+
+            if (currentEditId) {
+                const index = servicesData.findIndex(s => s.id === currentEditId);
+                if (index !== -1) {
+                    servicesData[index] = { ...servicesData[index], title, details, vacant };
+                }
+                showToast('Служение успешно обновлено!', 'success');
+            } else {
+                const newId = servicesData.length > 0 ? Math.max(...servicesData.map(s => s.id)) + 1 : 1;
+                servicesData.push({ id: newId, title, details, vacant });
+                showToast('Служение добавлено!', 'success');
+            }
+
+            saveLocalData();
+            renderServices();
+            closeEditModal();
+        }
+
+        function deleteService() {
+            if (confirm('Вы уверены, что хотите удалить это служение? Это действие нельзя отменить.')) {
+                servicesData = servicesData.filter(s => s.id !== currentEditId);
+                saveLocalData();
+                renderServices();
+                closeEditModal();
+                showToast('Служение удалено', 'success');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast show ${type}`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function setSync(msg, ok) {
+            const el = document.getElementById('syncStatus');
+            if (el) {
+                el.textContent = msg;
+                el.style.color = ok ? '#4CAF50' : '#ec4b2f';
+            }
+        }
+
+        function saveToCloud() {
+            if (typeof SCRIPT_URL === 'undefined') {
+                setSync('❌ Не задан SCRIPT_URL (проверьте bot.js)', false);
+                return;
+            }
+            setSync('⏳ Отправка в облако...', true);
+            const payload = { type: 'pso_services', data: servicesData };
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                saveLocalData();
+                setSync('✅ Отправлено. Сверяем...', true);
+                setTimeout(loadFromCloud, 1200);
+            }).catch(() => {
+                setSync('❌ Ошибка сети, сохранено только локально', false);
+                showToast('Не удалось сохранить в облако', 'error');
+            });
+        }
+
+        function loadFromCloud(silent) {
+            if (typeof SCRIPT_URL === 'undefined') {
+                setSync('ℹ️ Облако не настроено (нет SCRIPT_URL)', false);
+                return;
+            }
+            const callbackName = 'pso_callback_' + Date.now();
+            window[callbackName] = function (response) {
+                delete window[callbackName];
+                const s = document.getElementById(callbackName + '_script');
+                if (s) s.remove();
+                if (response && response.type === 'pso_services' && Array.isArray(response.data) && response.data.length) {
+                    servicesData = sanitizeServices(response.data);
+                    saveLocalData();
+                    renderServices();
+                    setSync('☁️ Данные из облака: ' + servicesData.length + ' служений', true);
+                    if (!silent) showToast('Данные загружены из облака', 'success');
+                } else {
+                    setSync('ℹ️ В облаке пока пусто — используются локальные данные', false);
+                }
+            };
+            const script = document.createElement('script');
+            script.id = callbackName + '_script';
+            script.src = SCRIPT_URL + '?callback=' + callbackName;
+            script.onerror = function () {
+                delete window[callbackName];
+                script.remove();
+                setSync('❌ Облако недоступно (403/404). Проверьте доступ «Все» в развертывании', false);
+            };
+            document.body.appendChild(script);
+        }
+
+        // Просмотр изображений
+        function initImageModal() {
+            const triggers = Array.from(document.querySelectorAll('.modal-image-trigger'));
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('imageModalImg');
+            const counter = document.getElementById('imageModalCounter');
+            const closeBtn = document.getElementById('imageModalClose');
+            const prevBtn = document.getElementById('imageModalPrev');
+            const nextBtn = document.getElementById('imageModalNext');
+            let currentIndex = 0;
+
+            function showImage(index) {
+                if (!triggers.length) return;
+                currentIndex = (index + triggers.length) % triggers.length;
+                img.src = triggers[currentIndex].src;
+                img.alt = triggers[currentIndex].alt || '';
+                counter.textContent = (currentIndex + 1) + ' / ' + triggers.length;
+            }
+
+            triggers.forEach((el, idx) => {
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showImage(idx);
+                    modal.classList.add('active');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+            prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showImage(currentIndex - 1); });
+            nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showImage(currentIndex + 1); });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!modal.classList.contains('active')) return;
+                if (e.key === 'Escape') modal.classList.remove('active');
+                if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+                if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+            });
+        }
     </script>
+    <script src="bot.js"></script>
 </body>
 </html>
