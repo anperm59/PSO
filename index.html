@@ -273,6 +273,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 25px;
+            align-items: start;
         }
 
         .service-card {
@@ -280,13 +281,13 @@
             border-radius: 20px;
             padding: 30px 25px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             text-align: center;
             border-top: 5px solid var(--text-color);
             display: flex;
             flex-direction: column;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
 
         .service-card:hover {
@@ -375,12 +376,14 @@
             transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease;
             opacity: 0;
             margin-top: 0;
+            word-wrap: break-word;
         }
 
         .service-details.visible {
-            max-height: 1000px;
+            max-height: 5000px;
             opacity: 1;
             margin-top: 15px;
+            overflow: visible;
         }
 
         .details-btn {
@@ -754,11 +757,6 @@
             font-size: 0.95rem;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         @media (max-width: 768px) {
             .mobile-menu-btn { display: flex; }
 
@@ -854,7 +852,7 @@
                 <h1>Подкомитет Связи с Общественностью</h1>
                 <p>Объединяем усилия для эффективного взаимодействия с обществом</p>
                 <p>❤️ Добавляйся в рабочий чат и внеси свою историю с дружным коллективом ПСО <br><br>👇</p>
-                <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank" class="hero-btn">❤️ Чат ПСО ❤️</a>
+                <a href="https://max.ru/join/lLM73iaPbqwKe2DyeCQER7VpS1-KrvvZ8pDYpuFcEQM" target="_blank" class="hero-btn">❤️ Чат ПСО ❤️</a>
             </div>
         </section>
 
@@ -1011,7 +1009,7 @@
                             <i class="fas fa-calendar"></i>
                             <span>Расписание на 2026 год: 4.01, 1.02, 1.03, 5.04, 3.05, 7.06, 5.07, 2.08, 6.09, 4.10, 1.11, 6.12</span>
                         </div>
-                        <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank" class="hero-btn" style="margin-top: 20px;">❤️ Чат ПСО ❤️</a>
+                        <a href="https://max.ru/join/lLM73iaPbqwKe2DyeCQER7VpS1-KrvvZ8pDYpuFcEQM" target="_blank" class="hero-btn" style="margin-top: 20px;">❤️ Чат ПСО ❤️</a>
                     </div>
                     <div class="contact-form">
                         <h3 style="color: white; margin-bottom: 15px;">Место проведения собраний</h3>
@@ -1028,6 +1026,7 @@
                     <span>Подкомитет Связи с Общественностью</span>
                 </div>
                 <div class="social-links">
+                     <a href="            https://max.ru/join/lLM73iaPbqwKe2DyeCQER7VpS1-KrvvZ8pDYpuFcEQM" target="_blank">Чат ПСО в Мах</a>
                     <a href="https://t.me/+wQkCGHrwf6IzMmIy" target="_blank">Чат ПСО в Telegram</a>
                     <a href="https://na-russia.org/online" target="_blank">Онлайн собрания России</a>
                     <a href="https://clck.ru/YtbBt" target="_blank">YouTube канал</a>
@@ -1037,6 +1036,7 @@
                     <a href="https://t.me/NA_PRM59_bot" target="_blank">Телеграм бот</a>
                     <a href="https://vk.com/naprm" target="_blank">Вконтакте</a>
                     <a href="https://na-prm.ru">Сайт АН</a>
+                
                 </div>
                 <div class="copyright">© 2026 Подкомитет Связи с Общественностью. Все права защищены. Пермь, Россия</div>
             </div>
@@ -1081,6 +1081,7 @@
 
     <div id="toast" class="toast"></div>
 
+    <script src="bot.js"></script>
     <script>
         const DEFAULT_SERVICES = [
             { id: 1, title: "Председатель ПСО", details: "Обязанности:\nКоординация работы Подкомитета СО и обеспечение его стабильного и эффективного функционирования;\nПроведение рабочих собраний Подкомитета СО;\nСоставление повестки рабочих собраний Подкомитета СО;\nКонтроль за соблюдением 12 традиций и 12 концепций АН, а также принципов работы Подкомитета СО;\nПривлечение новых служащих;\nКонтроль за выполнением принятых решений;\nПредоставление отчёта о деятельности Подкомитета на собрании МКО «АН Пермь»;\nУчастие в рабочем собрании Регионального ПСО УрЗС и предоставление отчёта о работе Подкомитета;\nПоддержание контакта с комитетами СО в регионе;\nВнесение предложений по улучшению работы Подкомитета СО;\nПредоставление отчета о своём служении к рабочему собранию Подкомитета СО.\n\nТребования к кандидату:\nИметь от 2-х лет чистого времени;\nИметь опыт служения в Подкомитете СО;\nЗнать 12 традиций и 12 концепций АН;\nРаботать по 12 шагам АН, иметь спонсора в АН;\nСрок служения - 2 года.", vacant: false },
@@ -1103,20 +1104,52 @@
         let servicesData = [];
         let isUnlocked = false;
         let currentEditId = null;
+        let isAppInitialized = false;
 
+        // Очистка от дубликатов по id и по названию
         function sanitizeServices(data) {
             if (!Array.isArray(data) || !data.length) {
                 return JSON.parse(JSON.stringify(DEFAULT_SERVICES));
             }
-            return data.filter(Boolean).map((s, idx) => ({
-                id: typeof s.id === 'number' ? s.id : idx + 1,
-                title: s.title || 'Без названия',
-                details: typeof s.details === 'string' ? s.details : '',
-                vacant: !!s.vacant
-            }));
+
+            const byTitle = new Map();
+            const usedIds = new Set();
+            const result = [];
+            let maxId = data.reduce((m, s) => Math.max(m, Number(s && s.id) || 0), 0);
+
+            data.filter(Boolean).forEach((s, idx) => {
+                const title = String(s.title || 'Без названия').trim();
+                const normTitle = title.toLowerCase().replace(/\s+/g, ' ');
+                const details = typeof s.details === 'string' ? s.details : '';
+                const vacant = !!s.vacant;
+                let id = (typeof s.id === 'number' && !isNaN(s.id)) ? s.id : idx + 1;
+
+                if (byTitle.has(normTitle)) {
+                    const existing = byTitle.get(normTitle);
+                    if ((!existing.details || existing.details.length < details.length) && details) {
+                        existing.details = details;
+                    }
+                    return;
+                }
+
+                if (usedIds.has(id)) {
+                    maxId += 1;
+                    id = maxId;
+                }
+                usedIds.add(id);
+
+                const item = { id, title, details, vacant };
+                byTitle.set(normTitle, item);
+                result.push(item);
+            });
+
+            return result.length ? result : JSON.parse(JSON.stringify(DEFAULT_SERVICES));
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            if (isAppInitialized) return;
+            isAppInitialized = true;
+
             loadLocalData();
             renderServices();
             setupEventListeners();
@@ -1128,7 +1161,9 @@
             try {
                 const saved = localStorage.getItem('pso_services_data');
                 if (saved) {
-                    servicesData = sanitizeServices(JSON.parse(saved));
+                    const parsed = JSON.parse(saved);
+                    servicesData = sanitizeServices(parsed);
+                    saveLocalData();
                 } else {
                     servicesData = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
                     saveLocalData();
@@ -1151,7 +1186,7 @@
             servicesData.forEach(service => {
                 const card = document.createElement('div');
                 card.className = 'service-card';
-                card.dataset.vacant = service.vacant;
+                card.dataset.vacant = service.vacant ? 'true' : 'false';
                 card.dataset.id = service.id;
 
                 const badgeClass = service.vacant ? 'vacant' : 'occupied';
@@ -1254,6 +1289,7 @@
             });
 
             document.getElementById('addServiceBtn').addEventListener('click', () => openEditModal(null));
+
             document.getElementById('logoutBtn').addEventListener('click', () => {
                 isUnlocked = false;
                 document.getElementById('adminPanel').classList.remove('visible');
@@ -1276,7 +1312,6 @@
                 });
             });
 
-            // Закрытие мобильного меню при клике на ссылку
             document.querySelectorAll('nav a').forEach(link => {
                 link.addEventListener('click', () => {
                     document.getElementById('nav-menu').classList.remove('active');
@@ -1286,7 +1321,8 @@
 
         function checkPassword() {
             const input = document.getElementById('passwordInput').value;
-            if (typeof ADMIN_PASSWORD !== 'undefined' && input === ADMIN_PASSWORD) {
+            const pass = (typeof ADMIN_PASSWORD !== 'undefined') ? ADMIN_PASSWORD : 'pso2026';
+            if (input === pass) {
                 isUnlocked = true;
                 document.getElementById('passwordModal').classList.remove('active');
                 document.getElementById('adminPanel').classList.add('visible');
@@ -1341,6 +1377,16 @@
                 return;
             }
 
+            const normTitle = title.toLowerCase().replace(/\s+/g, ' ');
+            const duplicate = servicesData.find(s =>
+                s.id !== currentEditId &&
+                s.title.trim().toLowerCase().replace(/\s+/g, ' ') === normTitle
+            );
+            if (duplicate) {
+                showToast('Служение с таким названием уже есть!', 'error');
+                return;
+            }
+
             if (currentEditId) {
                 const index = servicesData.findIndex(s => s.id === currentEditId);
                 if (index !== -1) {
@@ -1353,6 +1399,7 @@
                 showToast('Служение добавлено!', 'success');
             }
 
+            servicesData = sanitizeServices(servicesData);
             saveLocalData();
             renderServices();
             closeEditModal();
@@ -1384,10 +1431,16 @@
         }
 
         function saveToCloud() {
-            if (typeof SCRIPT_URL === 'undefined') {
-                setSync('❌ Не задан SCRIPT_URL (проверьте bot.js)', false);
+            if (typeof SCRIPT_URL === 'undefined' || !SCRIPT_URL) {
+                setSync('❌ Не задан SCRIPT_URL в bot.js', false);
+                showToast('Укажите SCRIPT_URL в bot.js', 'error');
                 return;
             }
+
+            servicesData = sanitizeServices(servicesData);
+            saveLocalData();
+            renderServices();
+
             setSync('⏳ Отправка в облако...', true);
             const payload = { type: 'pso_services', data: servicesData };
             fetch(SCRIPT_URL, {
@@ -1398,7 +1451,8 @@
             }).then(() => {
                 saveLocalData();
                 setSync('✅ Отправлено. Сверяем...', true);
-                setTimeout(loadFromCloud, 1200);
+                setTimeout(() => loadFromCloud(true), 1200);
+                showToast('Сохранено в Google Таблицу', 'success');
             }).catch(() => {
                 setSync('❌ Ошибка сети, сохранено только локально', false);
                 showToast('Не удалось сохранить в облако', 'error');
@@ -1406,7 +1460,7 @@
         }
 
         function loadFromCloud(silent) {
-            if (typeof SCRIPT_URL === 'undefined') {
+            if (typeof SCRIPT_URL === 'undefined' || !SCRIPT_URL) {
                 setSync('ℹ️ Облако не настроено (нет SCRIPT_URL)', false);
                 return;
             }
@@ -1416,10 +1470,11 @@
                 const s = document.getElementById(callbackName + '_script');
                 if (s) s.remove();
                 if (response && response.type === 'pso_services' && Array.isArray(response.data) && response.data.length) {
+                    const before = response.data.length;
                     servicesData = sanitizeServices(response.data);
                     saveLocalData();
                     renderServices();
-                    setSync('☁️ Данные из облака: ' + servicesData.length + ' служений', true);
+                    setSync('☁️ Данные из облака: ' + servicesData.length + ' служений (дублей удалено: ' + (before - servicesData.length) + ')', true);
                     if (!silent) showToast('Данные загружены из облака', 'success');
                 } else {
                     setSync('ℹ️ В облаке пока пусто — используются локальные данные', false);
@@ -1427,7 +1482,7 @@
             };
             const script = document.createElement('script');
             script.id = callbackName + '_script';
-            script.src = SCRIPT_URL + '?callback=' + callbackName;
+            script.src = SCRIPT_URL + '?callback=' + callbackName + '&t=' + Date.now();
             script.onerror = function () {
                 delete window[callbackName];
                 script.remove();
@@ -1479,6 +1534,5 @@
             });
         }
     </script>
-    <script src="bot.js"></script>
 </body>
 </html>
